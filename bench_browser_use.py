@@ -1,17 +1,15 @@
 # /// script
 # requires-python = ">= 3.12"
 # dependencies = [
-#     "browser-use-sdk"
+#     "browser-use"
 # ]
 # ///
-from browser_use_sdk.v4 import BrowserUse
+from browser_use import Agent
 
+agent = Agent(
+    "Download the latest invoice from "
+    "https://github.com/account/billing/history"
+)
 
-with BrowserUse() as client:
-    runs = client.runs
-    run = runs.create(
-        "Find the top Hacker News story"
-    )
-    done = runs.wait_for_completion(run.id)
-    print(done.status.value)
-    print(done.result or done.error)
+result = agent.run_sync()
+print(result.final_result())
