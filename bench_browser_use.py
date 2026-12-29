@@ -4,15 +4,15 @@
 #     "browser-use"
 # ]
 # ///
+import os
 import asyncio
 from pathlib import Path
 from browser_use import Agent, Browser
 
 async def main():
     browser = Browser(
-        "chromium",
-        headless=False,
-        user_data_dir=str(Path.home() / ".browser-use-github"),
+        cloud_profile_id=os.environ["BROWSER_USE_PROFILE_ID"],
+        live_view=True,
         allowed_domains=["github.com"],
     )
 
@@ -27,10 +27,12 @@ async def main():
             "Download the latest invoice from "
             "https://github.com/account/billing/history",
             browser=browser,
+            workspace="./output",
         )
 
         result = await agent.run()
         print(result.final_result())
+        print(result.downloads)
     finally:
         await browser.stop()
 
