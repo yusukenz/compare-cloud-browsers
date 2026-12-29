@@ -2,6 +2,8 @@ import asyncio
 
 from browser_use import Agent, Browser
 
+import authflew
+
 
 async def main():
     browser = Browser(
@@ -12,7 +14,7 @@ async def main():
     await browser.start()
 
     try:
-        await asyncio.to_thread(input, "GitHubにログインしたらEnterを押してください")
+        await authflew.login(browser, "github.com")
 
         agent = Agent(
             "Download the latest invoice from "
